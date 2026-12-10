@@ -8,20 +8,23 @@ import { siteConfig } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="relative isolate min-h-[85svh] overflow-hidden bg-[#3a241c] sm:min-h-[min(88vh,900px)]">
-      <Image
-        src="/images/home/hero-main.jpg"
-        alt="کیک تولد خانگی وانیلا با تزیین شکلاتی روی میز جشن"
-        fill
-        priority
-        quality={92}
-        sizes="100vw"
-        className="object-cover object-[center_30%] sm:object-[center_28%] lg:object-center"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-chocolate/20 sm:bg-gradient-to-l sm:from-chocolate/80 sm:via-chocolate/45 sm:to-chocolate/15" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(84,57,45,0.35),transparent_55%)]" />
+    <section className="relative isolate w-full min-h-[85svh] overflow-hidden bg-[#3a241c] sm:min-h-[min(92vh,960px)]">
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/home/hero-main.jpg"
+          alt="کیک تولد خانگی وانیلا با تزیین شکلاتی روی میز جشن"
+          fill
+          priority
+          quality={92}
+          sizes="100vw"
+          className="object-cover object-[center_40%] scale-105 sm:object-center sm:scale-[1.12] lg:scale-[1.18]"
+          style={{ maxWidth: "none" }}
+        />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-chocolate/20 sm:bg-gradient-to-l sm:from-chocolate/80 sm:via-chocolate/40 sm:to-chocolate/10" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(84,57,45,0.3),transparent_55%)]" />
 
-      <div className="relative mx-auto flex min-h-[85svh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:min-h-[min(88vh,900px)] sm:px-6 sm:pb-20">
+      <div className="relative z-10 mx-auto flex min-h-[85svh] w-full max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:min-h-[min(92vh,960px)] sm:px-6 sm:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
