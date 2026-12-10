@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { ArticleContent } from "@/components/blog/article-content";
+import { CommentSection } from "@/components/blog/comment-section";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductCard } from "@/components/products/product-card";
 import { getCategoryLabel, getProductBySlug } from "@/lib/catalog";
+import { getApprovedCommentsForPage } from "@/lib/comments";
 import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/blog";
 import { formatBlogDate } from "@/lib/date";
 import { siteConfig } from "@/lib/site";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ comment?: string }>;
 };
 
 export async function generateStaticParams() {
@@ -41,7 +45,33 @@ export async function generateMetadata({
   };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+async function BlogComments({
+  slug,
+  title,
+  searchParams,
+}: {
+  slug: string;
+  title: string;
+  searchParams: Promise<{ comment?: string }>;
+}) {
+  const { comment } = await searchParams;
+  const comments = getApprovedCommentsForPage("blog", slug);
+
+  return (
+    <CommentSection
+      pageType="blog"
+      pageSlug={slug}
+      pageTitle={title}
+      comments={comments}
+      pendingNotice={comment === "pending"}
+    />
+  );
+}
+
+export default async function BlogPostPage({
+  params,
+  searchParams,
+}: BlogPostPageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
@@ -108,9 +138,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
         </header>
 
-        <div className="prose prose-vanilla mt-10 max-w-none prose-headings:font-medium prose-a:underline-offset-4">
-          <MDXRemote source={post.content} />
-        </div>
+        <ArticleContent content={post.content} />
 
         {post.tags.length ? (
           <ul className="mt-10 flex flex-wrap gap-2">
@@ -124,6 +152,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             ))}
           </ul>
         ) : null}
+
+        <Suspense
+          fallback={
+            <p className="mt-16 text-sm text-chocolate/55">
+              در حال بارگذاری نظرات...
+            </p>
+          }
+        >
+          <BlogComments
+            slug={post.slug}
+            title={post.title}
+            searchParams={searchParams}
+          />
+        </Suspense>
       </article>
 
       {relatedProducts.length ? (

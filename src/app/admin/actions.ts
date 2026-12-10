@@ -14,8 +14,15 @@ import {
   savePost,
   type BlogPostInput,
 } from "@/lib/blog";
+import {
+  getCommentById,
+  readComments,
+  writeComments,
+} from "@/lib/comments";
 import { readCatalog, writeCatalog } from "@/lib/catalog";
+import { stripHtml } from "@/lib/html";
 import { slugify } from "@/lib/slug";
+import type { CommentStatus, SiteComment } from "@/types/comment";
 import type { CatalogCategory, Product } from "@/types/product";
 
 async function requireAdmin() {
@@ -71,7 +78,7 @@ export async function saveBlogPostAction(formData: FormData) {
   );
   const content = String(formData.get("content") ?? "");
 
-  if (!title || !description || !date || !content) {
+  if (!title || !description || !date || stripHtml(content).length < 10) {
     throw new Error("فیلدهای ضروری مقاله کامل نیست.");
   }
 
@@ -255,6 +262,105 @@ export async function deleteProductAction(formData: FormData) {
   revalidatePath(`/products/${slug}`);
   revalidatePath("/admin/catalog");
   redirect("/admin/catalog");
+}
+
+function revalidateCommentPaths(comment: SiteComment) {
+  revalidatePath("/admin/comments");
+  revalidatePath("/admin");
+  if (comment.pageType === "blog" && comment.pageSlug) {
+    revalidatePath(`/blog/${comment.pageSlug}`);
+  }
+}
+
+export async function submitCommentAction(formData: FormData) {
+  const name = String(formData.get("name") ?? "").trim();
+  const text = String(formData.get("text") ?? "").trim();
+  const pageType = String(formData.get("pageType") ?? "general").trim() as
+    | "blog"
+    | "general";
+  const pageSlug = String(formData.get("pageSlug") ?? "").trim() || undefined;
+  const pageTitle = String(formData.get("pageTitle") ?? "").trim() || undefined;
+
+  if (!name || !text) {
+    throw new Error("نام و متن نظر الزامی است.");
+  }
+
+  const comments = readComments();
+  const comment: SiteComment = {
+    id: `cmt-${Date.now()}`,
+    name,
+    text,
+    pageType: pageType === "blog" ? "blog" : "general",
+    pageSlug,
+    pageTitle,
+    createdAt: new Date().toISOString(),
+    status: "pending",
+    reply: null,
+  };
+
+  comments.unshift(comment);
+  writeComments(comments);
+  revalidatePath("/admin/comments");
+  revalidatePath("/admin");
+
+  if (pageType === "blog" && pageSlug) {
+    redirect(`/blog/${pageSlug}?comment=pending`);
+  }
+  redirect("/?comment=pending");
+}
+
+export async function replyCommentAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "").trim();
+  const replyText = String(formData.get("reply") ?? "").trim();
+  if (!id || !replyText) return;
+
+  const comments = readComments();
+  const next = comments.map((comment) => {
+    if (comment.id !== id) return comment;
+    return {
+      ...comment,
+      status: comment.status === "pending" ? ("approved" as const) : comment.status,
+      reply: {
+        text: replyText,
+        createdAt: new Date().toISOString(),
+      },
+    };
+  });
+  writeComments(next);
+
+  const updated = next.find((comment) => comment.id === id);
+  if (updated) revalidateCommentPaths(updated);
+  redirect("/admin/comments");
+}
+
+export async function updateCommentStatusAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "").trim();
+  const status = String(formData.get("status") ?? "").trim() as CommentStatus;
+  if (!id || !["pending", "approved", "hidden"].includes(status)) return;
+
+  const comments = readComments();
+  const next = comments.map((comment) =>
+    comment.id === id ? { ...comment, status } : comment
+  );
+  writeComments(next);
+
+  const updated = next.find((comment) => comment.id === id);
+  if (updated) revalidateCommentPaths(updated);
+  redirect("/admin/comments");
+}
+
+export async function deleteCommentAction(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "").trim();
+  if (!id) return;
+
+  const existing = getCommentById(id);
+  const comments = readComments().filter((comment) => comment.id !== id);
+  writeComments(comments);
+  if (existing) revalidateCommentPaths(existing);
+  redirect("/admin/comments");
 }
 
 export type { CatalogCategory, Product };

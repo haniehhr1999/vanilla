@@ -1,21 +1,44 @@
+"use client";
+
+import { useState } from "react";
 import { deleteBlogPostAction, saveBlogPostAction } from "@/app/admin/actions";
+import { RichTextEditor } from "@/components/admin/rich-text-editor";
 import { Button } from "@/components/ui/button";
+import { stripHtml } from "@/lib/html";
 import type { BlogPost } from "@/types/blog";
 
 type BlogEditorProps = {
   post?: BlogPost | null;
+  initialContent?: string;
+  defaultDate?: string;
 };
 
 export function BlogEditor({
   post,
+  initialContent = "",
   defaultDate = "",
-}: BlogEditorProps & { defaultDate?: string }) {
+}: BlogEditorProps) {
+  const [content, setContent] = useState(initialContent);
+  const [error, setError] = useState("");
+
   return (
     <div className="space-y-6">
-      <form action={saveBlogPostAction} className="space-y-5">
+      <form
+        action={saveBlogPostAction}
+        className="space-y-5"
+        onSubmit={(event) => {
+          if (stripHtml(content).length < 10) {
+            event.preventDefault();
+            setError("متن مقاله خیلی کوتاه است.");
+            return;
+          }
+          setError("");
+        }}
+      >
         {post ? (
           <input type="hidden" name="previousSlug" value={post.slug} />
         ) : null}
+        <input type="hidden" name="content" value={content} />
 
         <div className="grid gap-5 sm:grid-cols-2">
           <Field
@@ -76,17 +99,15 @@ export function BlogEditor({
           placeholder="vanilla-dream-birthday"
         />
 
-        <label className="block space-y-2">
-          <span className="text-sm text-chocolate/70">متن مقاله (Markdown)</span>
-          <textarea
-            name="content"
-            required
-            defaultValue={post?.content}
-            rows={18}
-            className="w-full rounded-2xl border border-chocolate/15 bg-white/80 px-4 py-3 font-mono text-sm leading-7 text-chocolate outline-none ring-caramel focus:ring-2"
-            placeholder={"## عنوان بخش\n\nمتن مقاله را اینجا بنویسید..."}
+        <div className="space-y-2">
+          <span className="text-sm text-chocolate/70">متن مقاله</span>
+          <RichTextEditor
+            value={content}
+            onChange={setContent}
+            minHeightClassName="min-h-[420px]"
           />
-        </label>
+          {error ? <p className="text-sm text-chocolate/80">{error}</p> : null}
+        </div>
 
         <Button type="submit" size="lg">
           {post ? "ذخیره تغییرات" : "انتشار مقاله"}

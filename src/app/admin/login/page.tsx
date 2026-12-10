@@ -51,16 +51,23 @@ async function LoginForm({
 export default function AdminLoginPage({ searchParams }: LoginPageProps) {
   return (
     <div className="flex min-h-full items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md rounded-[2rem] border border-chocolate/10 bg-white/70 p-8 shadow-sm backdrop-blur">
-        <p className="text-sm text-chocolate/55">وانیلا</p>
-        <h1 className="mt-2 text-3xl font-medium text-chocolate">ورود ادمین</h1>
-        <p className="mt-3 text-sm leading-7 text-chocolate/65">
-          برای مدیریت مقالات، دسته‌بندی‌ها و محصولات رمز عبور را وارد کنید.
-        </p>
-
-        <Suspense fallback={<p className="mt-8 text-chocolate/60">در حال بارگذاری...</p>}>
-          <LoginForm searchParams={searchParams} />
-        </Suspense>
+      <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-chocolate/10 bg-white/80 shadow-lg shadow-chocolate/5 backdrop-blur">
+        <div className="bg-[#4a3228] px-8 py-7 text-vanilla">
+          <p className="font-display text-2xl tracking-[0.18em] text-caramel">
+            VANILLA
+          </p>
+          <h1 className="mt-3 text-2xl font-medium">ورود ادمین</h1>
+          <p className="mt-2 text-sm leading-7 text-vanilla/70">
+            برای مدیریت مقالات و محصولات وارد شوید.
+          </p>
+        </div>
+        <div className="px-8 py-7">
+          <Suspense
+            fallback={<p className="text-chocolate/60">در حال بارگذاری...</p>}
+          >
+            <LoginForm searchParams={searchParams} />
+          </Suspense>
+        </div>
       </div>
     </div>
   );

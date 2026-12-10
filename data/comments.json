@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cmt-seed-1",
+    "name": "سارا م.",
+    "text": "راهنمای وزن کیک خیلی کمکم کرد. برای ۱۵ نفر دقیقاً همون چیزی که گفتید سفارش دادم و کافی بود.",
+    "pageType": "blog",
+    "pageSlug": "birthday-cake-guide",
+    "pageTitle": "راهنمای کامل انتخاب کیک تولد",
+    "createdAt": "2026-02-20T10:30:00.000Z",
+    "status": "approved",
+    "reply": {
+      "text": "خوشحالم مفید بوده سارا جان. اگر برای سفارش بعدی سوالی داشتید بفرستید.",
+      "createdAt": "2026-02-20T14:00:00.000Z"
+    }
+  },
+  {
+    "id": "cmt-seed-2",
+    "name": "نیما ر.",
+    "text": "آیا کیک شکلاتی برای ارسال تا کرج هم دارید؟",
+    "pageType": "blog",
+    "pageSlug": "homemade-vs-industrial",
+    "pageTitle": "کیک خانگی یا صنعتی؟",
+    "createdAt": "2026-03-01T09:15:00.000Z",
+    "status": "pending",
+    "reply": null
+  }
+]

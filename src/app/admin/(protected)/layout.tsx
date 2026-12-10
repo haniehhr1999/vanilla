@@ -23,7 +23,7 @@ export default function ProtectedAdminLayout({
   return (
     <Suspense
       fallback={
-        <div className="container-page py-16 text-chocolate/60">
+        <div className="flex min-h-full items-center justify-center text-chocolate/60">
           در حال بارگذاری پنل...
         </div>
       }

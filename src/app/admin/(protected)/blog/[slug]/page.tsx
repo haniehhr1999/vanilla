@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { BlogEditor } from "@/components/admin/blog-editor";
+import { toEditorHtml } from "@/lib/blog-content";
 import { getPostBySlug } from "@/lib/blog";
 
 type EditBlogPostPageProps = {
@@ -14,13 +15,10 @@ export default async function EditBlogPostPage({
   if (!post) notFound();
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-xl font-medium text-chocolate">ویرایش مقاله</h2>
-        <p className="mt-1 text-sm text-chocolate/60">/blog/{post.slug}</p>
-      </div>
-      <div className="rounded-[1.75rem] border border-chocolate/10 bg-white/70 p-5 sm:p-8">
-        <BlogEditor post={post} />
+    <div className="space-y-4">
+      <p className="text-sm text-chocolate/55">/blog/{post.slug}</p>
+      <div className="rounded-[1.75rem] border border-chocolate/10 bg-white/85 p-5 shadow-sm sm:p-8">
+        <BlogEditor post={post} initialContent={toEditorHtml(post.content)} />
       </div>
     </div>
   );

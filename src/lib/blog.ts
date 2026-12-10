@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import readingTime from "reading-time";
+import { stripHtml } from "@/lib/html";
 import type { BlogPost } from "@/types/blog";
 
 export type { BlogPost } from "@/types/blog";
@@ -29,7 +30,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
 
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
-  const stats = readingTime(content);
+  const stats = readingTime(stripHtml(content) || content);
 
   return {
     slug,
