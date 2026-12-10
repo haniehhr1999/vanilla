@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="relative isolate min-h-[min(88vh,900px)] overflow-hidden bg-[#3a241c]">
+    <section className="relative isolate min-h-[85svh] overflow-hidden bg-[#3a241c] sm:min-h-[min(88vh,900px)]">
       <Image
         src="/images/home/hero-main.jpg"
         alt="کیک تولد خانگی وانیلا با تزیین شکلاتی روی میز جشن"
@@ -16,12 +16,12 @@ export function Hero() {
         priority
         quality={92}
         sizes="100vw"
-        className="object-contain object-center"
+        className="object-cover object-[center_30%] sm:object-[center_28%] lg:object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-l from-chocolate/80 via-chocolate/45 to-chocolate/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-chocolate/85 via-chocolate/35 to-chocolate/20 sm:bg-gradient-to-l sm:from-chocolate/80 sm:via-chocolate/45 sm:to-chocolate/15" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(84,57,45,0.35),transparent_55%)]" />
 
-      <div className="relative mx-auto flex min-h-[min(88vh,900px)] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-20">
+      <div className="relative mx-auto flex min-h-[85svh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:min-h-[min(88vh,900px)] sm:px-6 sm:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
