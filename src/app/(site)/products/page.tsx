@@ -5,8 +5,9 @@ import { CategoryFilter } from "@/components/products/category-filter";
 import { ProductCard } from "@/components/products/product-card";
 import {
   getCategoryLabel,
+  getFilterCategories,
   getProductsByCategory,
-} from "@/data/products";
+} from "@/lib/catalog";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -47,7 +48,12 @@ async function ProductResults({
       {products.length ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product, index) => (
-            <ProductCard key={product.slug} product={product} index={index} />
+            <ProductCard
+              key={product.slug}
+              product={product}
+              categoryLabel={getCategoryLabel(product.category)}
+              index={index}
+            />
           ))}
         </div>
       ) : (
@@ -60,6 +66,8 @@ async function ProductResults({
 }
 
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
+  const categories = getFilterCategories();
+
   return (
     <div className="container-page py-12 sm:py-16">
       <Breadcrumbs items={[{ label: "محصولات", href: "/products" }]} />
@@ -78,7 +86,7 @@ export default function ProductsPage({ searchParams }: ProductsPageProps) {
           <div className="mb-8 h-12 animate-pulse rounded-2xl bg-blush/50" />
         }
       >
-        <CategoryFilter />
+        <CategoryFilter categories={categories} />
       </Suspense>
 
       <Suspense

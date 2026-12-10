@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 import {
   getCategoryLabel,
   getProductBySlug,
+  getProducts,
   getRelatedProducts,
-  products,
-} from "@/data/products";
+} from "@/lib/catalog";
 import { siteConfig } from "@/lib/site";
 import { formatPrice } from "@/lib/utils";
 
@@ -20,7 +20,7 @@ type ProductPageProps = {
 };
 
 export async function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+  return getProducts().map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({
@@ -157,7 +157,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((item, index) => (
-            <ProductCard key={item.slug} product={item} index={index} />
+            <ProductCard
+              key={item.slug}
+              product={item}
+              categoryLabel={getCategoryLabel(item.category)}
+              index={index}
+            />
           ))}
         </div>
       </section>

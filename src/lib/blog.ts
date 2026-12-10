@@ -51,3 +51,50 @@ export function getAllPosts(): BlogPost[] {
     .filter((post): post is BlogPost => Boolean(post))
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
+
+export type BlogPostInput = {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  cover: string;
+  coverAlt: string;
+  tags: string[];
+  relatedProducts?: string[];
+  content: string;
+};
+
+export function savePost(input: BlogPostInput, previousSlug?: string) {
+  ensureBlogDir();
+
+  if (previousSlug && previousSlug !== input.slug) {
+    const previousPath = path.join(blogDirectory, `${previousSlug}.mdx`);
+    if (fs.existsSync(previousPath)) {
+      fs.unlinkSync(previousPath);
+    }
+  }
+
+  const frontmatter = {
+    title: input.title,
+    description: input.description,
+    date: input.date,
+    cover: input.cover,
+    coverAlt: input.coverAlt,
+    tags: input.tags,
+    relatedProducts: input.relatedProducts ?? [],
+  };
+
+  const fileContents = matter.stringify(input.content.trim() + "\n", frontmatter);
+  fs.writeFileSync(
+    path.join(blogDirectory, `${input.slug}.mdx`),
+    fileContents,
+    "utf8"
+  );
+}
+
+export function deletePost(slug: string) {
+  const fullPath = path.join(blogDirectory, `${slug}.mdx`);
+  if (fs.existsSync(fullPath)) {
+    fs.unlinkSync(fullPath);
+  }
+}

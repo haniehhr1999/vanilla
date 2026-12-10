@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/data/products";
+import { getProducts } from "@/lib/catalog";
 import { getPostSlugs } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.8,
   }));
 
-  const productRoutes = products.map((product) => ({
+  const productRoutes = getProducts().map((product) => ({
     url: `${siteConfig.url}/products/${product.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

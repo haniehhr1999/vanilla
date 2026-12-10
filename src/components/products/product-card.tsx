@@ -3,16 +3,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import type { Product } from "@/data/products";
-import { getCategoryLabel } from "@/data/products";
+import type { Product } from "@/types/product";
 import { formatPrice } from "@/lib/utils";
 
 type ProductCardProps = {
   product: Product;
+  categoryLabel: string;
   index?: number;
 };
 
-export function ProductCard({ product, index = 0 }: ProductCardProps) {
+export function ProductCard({
+  product,
+  categoryLabel,
+  index = 0,
+}: ProductCardProps) {
   return (
     <motion.article
       initial={{ opacity: 1, y: 12 }}
@@ -35,10 +39,8 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-chocolate/80 via-chocolate/35 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-vanilla">
-            <p className="text-xs text-vanilla/85">
-              {getCategoryLabel(product.category)}
-            </p>
+          <div className="absolute inset-x-0 bottom-0 p-4 text-vanilla sm:p-5">
+            <p className="text-xs text-vanilla/85">{categoryLabel}</p>
             <h3 className="mt-1 text-base font-medium leading-snug sm:text-lg">
               {product.name}
             </h3>

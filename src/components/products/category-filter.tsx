@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { categories } from "@/data/products";
+import type { CatalogCategory } from "@/types/product";
 import { cn } from "@/lib/utils";
 
-export function CategoryFilter() {
+type CategoryFilterProps = {
+  categories: Array<CatalogCategory | { id: "all"; label: string; emoji: string }>;
+};
+
+export function CategoryFilter({ categories }: CategoryFilterProps) {
   const searchParams = useSearchParams();
   const active = searchParams.get("category") ?? "all";
 

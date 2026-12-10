@@ -6,7 +6,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ProductCard } from "@/components/products/product-card";
-import { getProductBySlug } from "@/data/products";
+import { getCategoryLabel, getProductBySlug } from "@/lib/catalog";
 import { getAllPosts, getPostBySlug, getPostSlugs } from "@/lib/blog";
 import { formatBlogDate } from "@/lib/date";
 import { siteConfig } from "@/lib/site";
@@ -137,6 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <ProductCard
                   key={product.slug}
                   product={product}
+                  categoryLabel={getCategoryLabel(product.category)}
                   index={index}
                 />
               ) : null

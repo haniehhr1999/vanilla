@@ -5,7 +5,7 @@ import { Testimonials } from "@/components/home/testimonials";
 import { ArticleCard } from "@/components/blog/article-card";
 import { ProductCard } from "@/components/products/product-card";
 import { Button } from "@/components/ui/button";
-import { getPopularProducts } from "@/data/products";
+import { getCategoryLabel, getPopularProducts } from "@/lib/catalog";
 import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
@@ -25,7 +25,12 @@ export default function HomePage() {
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {popular.map((product, index) => (
-            <ProductCard key={product.slug} product={product} index={index} />
+            <ProductCard
+              key={product.slug}
+              product={product}
+              categoryLabel={getCategoryLabel(product.category)}
+              index={index}
+            />
           ))}
         </div>
         <div className="mt-10">
