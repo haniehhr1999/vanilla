@@ -1,26 +1,90 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vanilla: #fff8ef;
+  --blush: #f0d8d6;
+  --caramel: #d5b89b;
+  --pistachio: #a8b49c;
+  --pistachio-dark: #6f7d68;
+  --chocolate: #54392d;
+  --background: var(--vanilla);
+  --foreground: var(--chocolate);
 }
 
 @theme inline {
+  --color-vanilla: var(--vanilla);
+  --color-blush: var(--blush);
+  --color-caramel: var(--caramel);
+  --color-pistachio: var(--pistachio);
+  --color-pistachio-dark: var(--pistachio-dark);
+  --color-chocolate: var(--chocolate);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-vazirmatn);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at top right, rgba(240, 216, 214, 0.55), transparent 42%),
+      radial-gradient(ellipse at bottom left, rgba(168, 180, 156, 0.22), transparent 40%),
+      var(--vanilla);
+    color: var(--chocolate);
+    font-family: var(--font-vazirmatn), Tahoma, sans-serif;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--caramel) 70%, white);
+    color: var(--chocolate);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* nicer horizontal chips on mobile */
+@media (max-width: 639px) {
+  [aria-label="دسته‌بندی محصولات"] {
+    scrollbar-width: none;
+  }
+
+  [aria-label="دسته‌بندی محصولات"]::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+.prose-vanilla {
+  --tw-prose-body: color-mix(in oklab, var(--chocolate) 78%, white);
+  --tw-prose-headings: var(--chocolate);
+  --tw-prose-links: var(--chocolate);
+  --tw-prose-bold: var(--chocolate);
+  --tw-prose-quotes: var(--chocolate);
+  --tw-prose-quote-borders: var(--caramel);
+  --tw-prose-counters: var(--caramel);
+  --tw-prose-bullets: var(--pistachio-dark);
+  --tw-prose-hr: color-mix(in oklab, var(--chocolate) 12%, transparent);
 }
